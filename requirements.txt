@@ -1,0 +1,14 @@
+pdfplumber
+chromadb
+pydantic
+sentence-transformers
+scikit-learn
+openai
+python-dotenv
+rapidocr-onnxruntime
+fastapi
+uvicorn
+streamlit
+pytest
+rank-bm25
+jieba

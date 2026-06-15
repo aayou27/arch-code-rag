@@ -1,0 +1,101 @@
+# Building-code PDF registry.
+# Add one entry per standard. `file_name` is relative to the project root.
+
+standards:
+  gb55037_2022:
+    file_name: standards/GB 55037-2022 建筑防火通用规范.pdf
+    standard_code: GB 55037-2022
+    standard_name: 《建筑防火通用规范》
+    status: active
+    category: 消防
+
+  gb55036_2022:
+    file_name: standards/GB 55036-2022 消防设施通用规范.pdf
+    standard_code: GB 55036-2022
+    standard_name: 《消防设施通用规范》
+    status: active
+    category: 消防
+
+  gb55031_2022:
+    file_name: standards/GB 55031-2022 民用建筑通用规范.pdf
+    standard_code: GB 55031-2022
+    standard_name: 《民用建筑通用规范》
+    status: active
+    category: 建筑设计
+
+  gb55025_2022:
+    file_name: standards/GB 55025-2022 宿舍旅馆建筑项目规范.pdf
+    standard_code: GB 55025-2022
+    standard_name: 《宿舍、旅馆建筑项目规范》
+    status: active
+    category: 建筑设计
+
+  gb55038_2025:
+    file_name: standards/GB55038-2025住宅项目规范(含条文说明).pdf
+    standard_code: GB 55038-2025
+    standard_name: 《住宅项目规范》
+    status: active
+    category: 建筑设计
+
+  gb55035_2023:
+    file_name: standards/GB 55035-2023 城乡历史文化保护利用项 目规范.pdf
+    standard_code: GB 55035-2023
+    standard_name: 《城乡历史文化保护利用项目规范》
+    status: active
+    category: 历史文化
+
+  gb50352_2019:
+    file_name: standards/gb50352_2019.pdf
+    standard_code: GB 50352-2019
+    standard_name: 《民用建筑设计统一标准》
+    status: inactive
+    category: 建筑设计
+
+  gb50011_2010:
+    file_name: standards/gb50011_2010.pdf
+    standard_code: GB 50011-2010
+    standard_name: 《建筑抗震设计规范》（2016年版）
+    status: inactive
+    category: 结构
+
+  gb50009_2012:
+    file_name: standards/gb50009_2012.pdf
+    standard_code: GB 50009-2012
+    standard_name: 《建筑结构荷载规范》
+    status: inactive
+    category: 结构
+
+  gb50189_2015:
+    file_name: standards/gb50189_2015.pdf
+    standard_code: GB 50189-2015
+    standard_name: 《公共建筑节能设计标准》
+    status: inactive
+    category: 节能
+
+  gb50067_2014:
+    file_name: standards/gb50067_2014.pdf
+    standard_code: GB 50067-2014
+    standard_name: 《汽车库、修车库、停车场设计防火规范》
+    status: inactive
+    category: 消防
+
+  jgj16_2008:
+    file_name: standards/jgj16_2008.pdf
+    standard_code: JGJ 16-2008
+    standard_name: 《民用建筑电气设计规范》
+    status: inactive
+    category: 电气
+
+  gb50015_2019:
+    file_name: standards/gb50015_2019.pdf
+    standard_code: GB 50015-2019
+    standard_name: 《建筑给水排水设计标准》
+    status: inactive
+    category: 给排水
+
+  gb50116_2013:
+    file_name: standards/gb50116_2013.pdf
+    standard_code: GB 50116-2013
+    standard_name: 《火灾自动报警系统设计规范》
+    status: inactive
+    category: 消防

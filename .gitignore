@@ -1,0 +1,46 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+
+# Local environment
+.env
+.env.local
+*.log
+
+# IDE
+.idea/
+.vscode/
+.claude/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Source PDFs and generated data
+*.pdf
+!standards/.gitkeep
+raw.txt
+clauses.jsonl
+data/interim/
+data/processed/
+storage/
+reports/
+docs/
+
+# Local tutorial scratch project
+from_zero_archcode_rag/
+
+# Test temp files
+tests/.tmp/
