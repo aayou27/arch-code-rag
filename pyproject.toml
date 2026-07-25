@@ -7,7 +7,11 @@ name = "arch-code-rag"
 version = "0.1.0"
 description = "建筑规范条文级 RAG 检索与问答系统"
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.10,<3.14"
+dynamic = ["dependencies"]
+
+[tool.setuptools.dynamic]
+dependencies = {file = ["requirements.txt"]}
 
 [tool.pytest.ini_options]
 pythonpath = ["."]

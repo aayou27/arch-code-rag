@@ -1,0 +1,45 @@
+services:
+  web:
+    build: .
+    image: arch-code-rag:local
+    ports:
+      - "8501:8501"
+    environment:
+      DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY:-}
+      DEEPSEEK_BASE_URL: ${DEEPSEEK_BASE_URL:-https://api.deepseek.com}
+      DEEPSEEK_MODEL: ${DEEPSEEK_MODEL:-deepseek-chat}
+      LLM_ENABLED: ${LLM_ENABLED:-false}
+      EMBEDDING_BACKEND: ${EMBEDDING_BACKEND:-hash}
+    volumes:
+      - ./data:/app/data
+      - ./storage:/app/storage
+      - ./reports:/app/reports
+      - ./standards:/app/standards:ro
+    restart: unless-stopped
+
+  api:
+    image: arch-code-rag:local
+    depends_on:
+      web:
+        condition: service_healthy
+    command: ["uvicorn", "api.main:app", "--host", "0.0.0.0", "--port", "8000"]
+    ports:
+      - "8000:8000"
+    environment:
+      DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY:-}
+      DEEPSEEK_BASE_URL: ${DEEPSEEK_BASE_URL:-https://api.deepseek.com}
+      DEEPSEEK_MODEL: ${DEEPSEEK_MODEL:-deepseek-chat}
+      LLM_ENABLED: ${LLM_ENABLED:-false}
+      EMBEDDING_BACKEND: ${EMBEDDING_BACKEND:-hash}
+    volumes:
+      - ./data:/app/data
+      - ./storage:/app/storage
+      - ./reports:/app/reports
+      - ./standards:/app/standards:ro
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    restart: unless-stopped

@@ -16,8 +16,14 @@ ENV/
 
 # Local environment
 .env
-.env.local
+.env.*
+!.env.example
+*.pem
+*.key
 *.log
+*.sqlite
+*.sqlite3
+*.db
 
 # IDE
 .idea/
@@ -30,14 +36,16 @@ Thumbs.db
 
 # Source PDFs and generated data
 *.pdf
+*.zip
 !standards/.gitkeep
 raw.txt
 clauses.jsonl
+**/ocr_cache/
+**/.chroma/
 data/interim/
 data/processed/
 storage/
 reports/
-docs/
 
 # Local tutorial scratch project
 from_zero_archcode_rag/

@@ -82,3 +82,15 @@ def test_rebuild_removes_stale_articles() -> None:
         assert store.find_by_standard_and_article("GB55037-2022", "1.0.2") is None
     finally:
         shutil.rmtree(db_path.parent, ignore_errors=True)
+
+
+def test_operations_release_database_file() -> None:
+    db_path = make_test_db_path()
+    store = SQLiteArticleStore(db_path=db_path)
+    store.rebuild(build_sample_articles())
+    store.find_by_article_no("1.0.1")
+
+    db_path.unlink()
+
+    assert not db_path.exists()
+    shutil.rmtree(db_path.parent)

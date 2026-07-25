@@ -3,10 +3,10 @@ from __future__ import annotations
 import re
 
 import chromadb
+from chromadb.config import Settings as ChromaSettings
 
 from config import settings
 from src.indexing.embeddings import make_embedder
-from src.ingestion.pipeline import parse_articles
 from src.schemas.article import Article
 from src.utils.file_utils import read_jsonl
 
@@ -73,6 +73,8 @@ def load_articles() -> list[Article]:
     # 向后兼容：没有 active 标准的文件时，回退到旧单规范路径
     rows = read_jsonl(settings.ARTICLES_PATH)
     if not rows:
+        from src.ingestion.pipeline import parse_articles
+
         articles, _ = parse_articles()
         return articles
     return [Article.model_validate(row) for row in rows]
@@ -87,10 +89,14 @@ def build_chroma_index(articles: list[Article] | None = None) -> int:
         raise RuntimeError("没有解析出条文，请先运行 scripts/02_parse_articles.py。")
 
     model = make_embedder()
-    client = chromadb.PersistentClient(path=str(settings.CHROMA_PATH))
+    client = chromadb.PersistentClient(
+        path=str(settings.CHROMA_PATH),
+        settings=ChromaSettings(anonymized_telemetry=False),
+    )
     try:
         client.delete_collection(settings.COLLECTION_NAME)
-    except Exception:
+    except ValueError:
+        # Chroma raises ValueError when the collection does not exist yet.
         pass
     collection = client.create_collection(
         settings.COLLECTION_NAME,

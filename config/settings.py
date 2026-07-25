@@ -1,11 +1,13 @@
 from __future__ import annotations
 
 import os
+import logging
 from pathlib import Path
 
 from dotenv import load_dotenv
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
+logger = logging.getLogger(__name__)
 load_dotenv(PROJECT_ROOT / ".env")
 
 
@@ -50,11 +52,18 @@ HASH_EMBEDDING_DIM = int(os.getenv("HASH_EMBEDDING_DIM", "2048"))
 DEEPSEEK_API_KEY = os.getenv("DEEPSEEK_API_KEY", "")
 DEEPSEEK_BASE_URL = os.getenv("DEEPSEEK_BASE_URL", "https://api.deepseek.com")
 DEEPSEEK_MODEL = os.getenv("DEEPSEEK_MODEL", "deepseek-chat")
+LLM_ENABLED = os.getenv("LLM_ENABLED", "auto").strip().lower()
 
 MIN_DIRECT_TEXT_CHARS = int(os.getenv("MIN_DIRECT_TEXT_CHARS", "100"))
 DEFAULT_OCR_CONFIDENCE = float(os.getenv("DEFAULT_OCR_CONFIDENCE", "0.45"))
 DEFAULT_RENDER_SCALE = float(os.getenv("DEFAULT_RENDER_SCALE", "2.0"))
 DEFAULT_TOP_K = int(os.getenv("TOP_K", "3"))
+
+
+def llm_available() -> bool:
+    if LLM_ENABLED in {"0", "false", "no", "off"}:
+        return False
+    return bool(DEEPSEEK_API_KEY)
 
 
 def ensure_runtime_dirs() -> None:
@@ -64,5 +73,5 @@ def ensure_runtime_dirs() -> None:
     try:
         from config.standards_loader import ensure_all_standard_dirs
         ensure_all_standard_dirs()
-    except Exception:
-        pass  # standards_loader 不可用时静默跳过
+    except (FileNotFoundError, ValueError, TypeError) as exc:
+        logger.warning("无法创建规范运行目录: %s", exc)

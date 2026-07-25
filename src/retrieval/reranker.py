@@ -179,6 +179,11 @@ def _token_overlap_score(query: str, content: str) -> float:
     return hit_weight / total_weight if total_weight else 0.0
 
 
+def query_evidence_overlap(query: str, content: str) -> float:
+    """Expose the domain token-overlap signal for answer guarding."""
+    return _token_overlap_score(query, content)
+
+
 def _intent_score(query: str, content: str) -> float:
     query_text = _normalize(query)
     content_text = _normalize(content)

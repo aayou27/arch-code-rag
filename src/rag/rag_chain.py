@@ -1,18 +1,21 @@
 from __future__ import annotations
 
-from openai import OpenAI
+from typing import TYPE_CHECKING
 
 from config import settings
 from config.prompts import SYSTEM_PROMPT, build_user_prompt
 from src.rag.answer_guard import (
     build_insufficient_answer,
+    build_retrieval_only_answer,
     ensure_citation_block,
     should_skip_llm,
 )
 from src.rag.citation_formatter import format_citations
 from src.rag.context_builder import build_context
-from src.retrieval.hybrid_retriever import HybridRetriever
 from src.schemas.result import RetrievalResult
+
+if TYPE_CHECKING:
+    from src.retrieval.hybrid_retriever import HybridRetriever
 
 
 class ArchCodeRAGChain:
@@ -20,7 +23,15 @@ class ArchCodeRAGChain:
         self,
         retriever: HybridRetriever | None = None,
     ) -> None:
-        self.retriever = retriever or HybridRetriever()
+        self._retriever = retriever
+
+    @property
+    def retriever(self) -> HybridRetriever:
+        if self._retriever is None:
+            from src.retrieval.hybrid_retriever import HybridRetriever
+
+            self._retriever = HybridRetriever()
+        return self._retriever
 
     def retrieve(
         self,
@@ -43,10 +54,12 @@ class ArchCodeRAGChain:
         if should_skip:
             return build_insufficient_answer(results, reason=reason or "low_confidence")
 
-        if not settings.DEEPSEEK_API_KEY:
-            raise RuntimeError("缺少 DEEPSEEK_API_KEY。请先在 .env 中配置后再运行问答。")
+        if not settings.llm_available():
+            return build_retrieval_only_answer(results)
 
         context = build_context(results)
+        from openai import OpenAI
+
         llm = OpenAI(
             api_key=settings.DEEPSEEK_API_KEY,
             base_url=settings.DEEPSEEK_BASE_URL,
